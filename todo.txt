@@ -50,7 +50,6 @@ TO DO
 153) Look into having hidden abilities show in their own list.
 154) Remove the dashes from the paradox Pokémon names.
 155) Incorporate the TGC API.
-158) Slow the speed down that the characters fall in the Porygon matrix background.
 
 IN PROGRESS
 -----------------------------------------------------------------------------------------
@@ -267,3 +266,5 @@ IMPLEMENTED
   and the Sp Attack and Sp Defense stats are now in the correct order as well.
 157) Fix the input when the Pokémon name has a special character. //The input now works when the Pokémon name 
   has a special character.
+158) Slow the speed down that the characters fall in the Porygon matrix background. //Updated matrix-bg.js code 
+  to fall at 20 frames per second. 

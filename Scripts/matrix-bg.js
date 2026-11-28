@@ -39,10 +39,19 @@ function startMatrixEffect() {
 
   // Animation loop using requestAnimationFrame
   let running = true;
+  let lastDrawTime = 0;
+  const frameInterval = 1000 / 20;
   function drawMatrix() {
     if(!running) {
       return;
     }
+
+    if(performance.now() - lastDrawTime < frameInterval) {
+      window.matrixFrame = requestAnimationFrame(drawMatrix);
+      return;
+    }
+    
+    lastDrawTime = performance.now();
 
     ctx.fillStyle = 'rgba(0, 0, 0, 0.15)';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -52,7 +61,7 @@ function startMatrixEffect() {
       const text = letters[Math.floor(Math.random() * letters.length)];
       ctx.fillText(text, i * fontSize, drops[i] * fontSize);
     
-      if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+      if(drops[i] * fontSize > canvas.height && Math.random() > 0.575) {
         drops[i] = 0;
       }
     
